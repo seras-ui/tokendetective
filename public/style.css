@@ -1,0 +1,204 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin: 8px 0 4px;
+}
+
+.tagline {
+  color: #9fb0c3;
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+}
+
+.ask label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.input-row input {
+  flex: 1 1 260px;
+  padding: 14px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #e6edf3;
+}
+
+.input-row button {
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  background: #2f81f7;
+  color: #fff;
+  cursor: pointer;
+}
+
+.input-row button:disabled { opacity: 0.6; cursor: wait; }
+
+.examples {
+  margin-top: 12px;
+  color: #9fb0c3;
+  font-size: 0.95rem;
+}
+
+.chip {
+  margin: 6px 0 0 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #e6edf3;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.chip:hover { border-color: #2f81f7; }
+.chip:disabled { opacity: 0.6; cursor: wait; }
+
+.error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #3d1418;
+  border: 1px solid #f85149;
+  color: #ffb4ae;
+}
+
+.case-head { margin-top: 32px; }
+.case-head h2 { margin: 0 0 2px; font-size: 1.3rem; }
+
+.agent-status {
+  color: #d29922;
+  margin: 0 0 14px;
+  min-height: 1.5em;
+  font-size: 0.98rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-left: 5px solid #6e7681;
+  animation: stepIn 0.35s ease-out;
+}
+
+.step.ok { border-left-color: #3fb950; }
+.step.warn { border-left-color: #d29922; }
+.step.bad { border-left-color: #f85149; }
+.step.info { border-left-color: #6e7681; }
+
+.step.deep {
+  border-style: dashed;
+  border-left-style: solid;
+  background: #1a1626;
+}
+
+.step-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.step-title { font-weight: 700; }
+
+.step-tool {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #9fb0c3;
+}
+
+.step-trigger {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #241d38;
+  color: #d6c9ff;
+  font-size: 0.92rem;
+}
+
+.step-finding { margin: 4px 0; color: #e6edf3; font-size: 0.97rem; }
+.step-meaning { margin: 4px 0 0; color: #9fb0c3; font-size: 0.93rem; font-style: italic; }
+
+.report {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #30363d;
+  background: #161b22;
+}
+
+.report.good { border-color: #3fb950; background: #0f2417; }
+.report.mid { border-color: #d29922; background: #2a2110; }
+.report.bad { border-color: #f85149; background: #2d1215; }
+
+.report-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb0c3;
+}
+
+.report-token { font-size: 1.05rem; margin-top: 6px; color: #c3cedb; }
+.report-level { font-size: 1.7rem; font-weight: 800; margin-top: 2px; }
+
+.report-bullets { margin: 12px 0 0; padding-left: 20px; }
+.report-bullets li { margin-bottom: 6px; color: #e6edf3; }
+
+.report-unverified { color: #d29922; margin-top: 12px; font-size: 0.95rem; }
+.report-meta { color: #9fb0c3; font-size: 0.88rem; margin-top: 10px; }
+
+.how { margin-top: 36px; }
+.how h2 { font-size: 1.2rem; }
+.how li { margin-bottom: 6px; color: #c3cedb; }
+.how strong { color: #e6edf3; }
+
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #30363d;
+  color: #9fb0c3;
+  font-size: 0.9rem;
+}
+
+footer a { color: #58a6ff; }
+.disclaimer { color: #9fb0c3; font-size: 0.9rem; }
