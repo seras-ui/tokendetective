@@ -1,8 +1,8 @@
 # TokenDetective
 
 An autonomous agent that investigates Solana tokens for you — step by step, in plain English.
-
-**Live demo: _to be added after deploy_**
+**Live demo: https://tokendetective.netlify.app/**
+**Demo video: https://youtu.be/JcI-UHvdWzE**
 
 TokenDetective is a research agent built for people who are new to crypto. You hand it a Solana token mint address, and it opens a case: it identifies the token, reads its real settings from the Solana blockchain, measures its liquidity, profiles its biggest holders, and reviews its recent trades. When a finding crosses a tripwire, the agent **decides on its own to dig deeper** — and the case log shows you the decision and the reason. At the end it writes a case report: a qualitative verdict (Low concern / Some concerns / High concern) with the evidence underneath it. There is deliberately **no 0–100 score** — detectives write reports, not grades.
 
