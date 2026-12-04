@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TokenDetective — An agent that investigates Solana tokens for you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>🕵️ TokenDetective</h1>
+      <p class="tagline">Give the agent a Solana token address. It investigates step by step — identity, on-chain powers, liquidity, holders, recent trades — digs deeper when something smells off, and writes you a plain-English case report.</p>
+    </header>
+
+    <section class="ask">
+      <label for="address">Token address (the long code that identifies the token)</label>
+      <div class="input-row">
+        <input id="address" type="text" placeholder="Paste a Solana token address…" autocomplete="off" spellcheck="false">
+        <button id="goBtn">Investigate</button>
+      </div>
+      <div class="examples">
+        <span>Start a case:</span>
+        <button class="chip" id="bonkBtn">Investigate BONK</button>
+        <button class="chip" id="freshBtn">🎲 Surprise me — a fresh pool token</button>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="case" hidden>
+      <div class="case-head">
+        <h2 id="caseTitle">Case file</h2>
+        <p id="agentStatus" class="agent-status"></p>
+      </div>
+      <div id="steps" class="steps"></div>
+
+      <div id="report" class="report" hidden>
+        <div class="report-label">Case report</div>
+        <div id="reportToken" class="report-token"></div>
+        <div id="reportLevel" class="report-level"></div>
+        <ul id="reportBullets" class="report-bullets"></ul>
+        <p id="reportUnverified" class="report-unverified" hidden></p>
+        <p id="reportMeta" class="report-meta"></p>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How the agent works</h2>
+      <ul>
+        <li><strong>It follows a plan, then improvises.</strong> Every case starts with the same five steps. When a finding crosses a tripwire, the agent adds a deep-dive step on its own — and tells you why.</li>
+        <li><strong>Tripwires:</strong> top-10 wallets holding over 40% of the supply → it profiles the biggest holder. Liquidity under $50,000 → it checks how much sits in a single pool. Price down over 10% in a day → it goes back to the trade tape to find the selling pressure.</li>
+        <li><strong>It never guesses.</strong> If a data source fails, the step says "could not check" and the report lists what could not be verified.</li>
+        <li><strong>No score.</strong> The verdict is a written judgment — Low concern, Some concerns, or High concern — with the evidence underneath it.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Market data from <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Token settings read directly from the Solana blockchain · Built for the Long Tail hackathon</p>
+      <p class="disclaimer">An automated research helper, not financial advice. An agent can miss things — always verify before you buy.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
