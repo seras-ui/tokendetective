@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/investigate"
+  to = "/.netlify/functions/investigate"
+  status = 200
