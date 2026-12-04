@@ -1,0 +1,1 @@
+{"description":"TokenDetective — an autonomous agent that investigates Solana tokens step by step and writes a plain-English case report. Built for the Long Tail hackathon (CoinGecko API + Solana), AI Agents track.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"tokendetective","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
